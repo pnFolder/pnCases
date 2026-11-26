@@ -32,7 +32,7 @@ repositories {
     }
 }
 
-def pnLibraryVersion = '0.1.0-dev.6'
+def pnLibraryVersion = '0.1.0-dev.7'
 
 dependencies {
     // The shared runtime plugin is installed by the pnLibrary bootstrap that is shaded into the jar;
