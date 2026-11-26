@@ -131,21 +131,11 @@ public final class PnLibraryRuntime implements PnRuntime {
     private boolean registerPlaceholders(RuntimeData data) {
         try {
             PlaceholderService service = module.getPlaceholders();
-            service.register("keys", String.class, builder -> builder
-                    .resolve(request -> data.keys(request.getPlayerId(), request.getParameters().get("value")))
-                    .fallback("0")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "keys"));
-            service.register("cases", String.class, builder -> builder
-                    .resolve(request -> String.valueOf(data.caseCount()))
-                    .fallback("0")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "cases"));
-            service.register("opening", String.class, builder -> builder
-                    .resolve(request -> String.valueOf(data.opening(request.getPlayerId())))
-                    .fallback("false")
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "opening"));
-            service.register("version", String.class, builder -> builder
-                    .resolve(request -> data.version())
-                    .publishToPlaceholderApi(PLACEHOLDER_NAMESPACE, "version"));
+            service.registerPublished(PLACEHOLDER_NAMESPACE, new CaseKeyPlaceholders(data));
+            service.value("cases", "", PLACEHOLDER_NAMESPACE, viewer -> String.valueOf(data.caseCount()));
+            service.value("opening", "", PLACEHOLDER_NAMESPACE, viewer -> viewer.hasPlayer()
+                    ? String.valueOf(data.opening(viewer.getPlayerId())) : "false");
+            service.value("version", "", PLACEHOLDER_NAMESPACE, viewer -> data.version());
             return true;
         } catch (RuntimeException | LinkageError failure) {
             Log.warning("Плейсхолдеры pnCases не зарегистрированы; остальные функции работают.", failure);
@@ -191,7 +181,7 @@ public final class PnLibraryRuntime implements PnRuntime {
         if (module == null) return;
         try {
             MinecraftVersion version = MinecraftVersion.parse(serverVersion);
-            if (!version.getKnown()) {
+            if (!version.isKnown()) {
                 Log.info("pnLibrary не знает версию сервера " + serverVersion
                         + ", названия предметов берутся из встроенного файла.");
                 return;
