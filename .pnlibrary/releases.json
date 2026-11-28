@@ -3,6 +3,29 @@
   "product": "pncases",
   "releases": [
     {
+      "version": "1.6.2",
+      "channel": "stable",
+      "description": "Переход на pnLibrary 0.1.0-dev.8 (API 3): нужна новая библиотека; плагин не будет обновляться на старой.",
+      "changelogUrl": "https://github.com/PnFolder/pnCases/blob/master/.pnlibrary/changelogs/1.6.2.md",
+      "publishedAt": "2026-11-28T17:20:22Z",
+      "api": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "artifacts": [
+        {
+          "file": "pnCases-1.6.2.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 17
+          },
+          "url": "https://github.com/PnFolder/pnCases/releases/download/v1.6.2/pnCases-1.6.2.jar",
+          "sha256": "4495fc5c058693b67b0143978fbc59aac95385d5c59b7a98acaf650fc9b7e79b",
+          "size": 3680592
+        }
+      ]
+    },
+    {
       "version": "1.6.0",
       "channel": "stable",
       "description": "Переход на pnLibrary 0.1.0-dev.6 (API 2): нужна новая библиотека.",
